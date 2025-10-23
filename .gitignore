@@ -1,0 +1,15 @@
+# Entorno Virtual
+venv/
+env/
+.idea/
+
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+
+# Dependencias de OS
+.DS_Store
+
+# Datos sensibles o logs
+*.log
+.env

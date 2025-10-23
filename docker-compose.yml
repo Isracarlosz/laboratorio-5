@@ -1,0 +1,47 @@
+version: '3.8'
+
+services:
+  # TIER 1: Aplicación Unificada (Frontend + Backend)
+  app_flask:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: flask_app
+    # Mapea el puerto 5000 del contenedor al puerto 5000 del host
+    ports:
+      - "5000:5000"
+    # El backend necesita acceder a la base de datos
+    depends_on:
+      - mongodb
+    # Variables de entorno para la aplicación Flask (Tier 1)
+    environment:
+      # Usamos el nombre del servicio de Docker Compose como host
+      MONGODB_HOST: mongodb
+      MONGODB_PORT: 27017
+      MONGODB_DATABASE: crud_db
+      MONGODB_COLLECTION: productos
+    # Montaje para desarrollo: el código local se mapea al contenedor
+    volumes:
+      - .:/app
+    command: python run.py
+
+  # TIER 2: Nivel de Datos (MongoDB)
+  mongodb:
+    image: mongo:latest
+    container_name: mongodb
+    # Mapea el puerto de la BD para acceso opcional desde el host (ej. un cliente)
+    ports:
+      - "27017:27017"
+    # Variables de entorno para MongoDB
+    environment:
+      # Esta base de datos se inicializa con el nombre 'crud_db'
+      MONGO_INITDB_DATABASE: crud_db
+    # Montaje para persistir los datos de MongoDB
+    volumes:
+      # El archivo se usa para inicializar la BD con datos de ejemplo
+      - ./mongodb_init.js:/docker-entrypoint-initdb.d/mongodb_init.js:ro
+      # Directorio para almacenar los datos persistentes de la BD
+      - mongo-data:/data/db
+
+volumes:
+  mongo-data:
