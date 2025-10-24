@@ -1,47 +1,42 @@
+# Contenido de docker-compose.yml
+
 version: '3.8'
 
 services:
-  # TIER 1: Aplicación Unificada (Frontend + Backend)
-  app_flask:
-    build:
-      context: .
-      dockerfile: Dockerfile
-    container_name: flask_app
-    # Mapea el puerto 5000 del contenedor al puerto 5000 del host
+  web:
+    # Servicio para la aplicación Flask (Contenedor 1)
+    build: .
+    container_name: flask_web
+    restart: always
     ports:
       - "5000:5000"
-    # El backend necesita acceder a la base de datos
+    environment:
+      # Variables de conexión a la BD
+      MYSQL_HOST: mysql_db
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+      MYSQL_DB: lab05  # <-- CRÍTICO: Nombre de la BD para Flask
     depends_on:
-      - mongodb
-    # Variables de entorno para la aplicación Flask (Tier 1)
-    environment:
-      # Usamos el nombre del servicio de Docker Compose como host
-      MONGODB_HOST: mongodb
-      MONGODB_PORT: 27017
-      MONGODB_DATABASE: crud_db
-      MONGODB_COLLECTION: productos
-    # Montaje para desarrollo: el código local se mapea al contenedor
-    volumes:
-      - .:/app
-    command: python run.py
+      - mysql_db
 
-  # TIER 2: Nivel de Datos (MongoDB)
-  mongodb:
-    image: mongo:latest
-    container_name: mongodb
-    # Mapea el puerto de la BD para acceso opcional desde el host (ej. un cliente)
-    ports:
-      - "27017:27017"
-    # Variables de entorno para MongoDB
+  mysql_db:
+    # Imagen oficial de MySQL (Contenedor 2)
+    image: mysql:8.0
+    container_name: mysql_db
+    restart: always
     environment:
-      # Esta base de datos se inicializa con el nombre 'crud_db'
-      MONGO_INITDB_DATABASE: crud_db
-    # Montaje para persistir los datos de MongoDB
+      MYSQL_ROOT_PASSWORD: root_password
+      MYSQL_DATABASE: lab05 # <-- CRÍTICO: Nombre de la BD que se creará
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    ports:
+      - "3306:3306"
     volumes:
-      # El archivo se usa para inicializar la BD con datos de ejemplo
-      - ./mongodb_init.js:/docker-entrypoint-initdb.d/mongodb_init.js:ro
-      # Directorio para almacenar los datos persistentes de la BD
-      - mongo-data:/data/db
+      - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
 
 volumes:
-  mongo-data:
+  mysql-data:
+    # Define el volumen
+
+# FIN DE docker-compose.yml

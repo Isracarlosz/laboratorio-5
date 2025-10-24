@@ -1,32 +1,18 @@
-from flask import Flask
-from pymongo import MongoClient
-import os
-
-# Cliente de MongoDB, inicializado más tarde
-mongo_client = None
+from flask import Flask, redirect, url_for
+from app.config import Config
 
 def create_app():
-    global mongo_client
-    
+    """Factory para crear la aplicación Flask"""
     app = Flask(__name__)
+    app.config.from_object(Config)
     
-    # 1. Cargar Configuración
-    app.config.from_object('app.config.Config')
+    # Registrar blueprints
+    from app.controllers.profesor_controller import profesor_bp
+    app.register_blueprint(profesor_bp)
     
-    # 2. Inicializar Conexión a MongoDB (Tier 2)
-    try:
-        # Se conecta al servicio 'mongodb'
-        mongo_client = MongoClient(app.config['MONGO_URI'])
-        # Intenta un comando para verificar la conexión
-        mongo_client.admin.command('ping') 
-        print(f"Conexión exitosa a MongoDB en {app.config['MONGODB_HOST']}:{app.config['MONGODB_PORT']}")
-    except Exception as e:
-        print(f"ERROR: No se pudo conectar a MongoDB. Asegúrate de que el contenedor 'mongodb' esté corriendo. Detalles: {e}")
-        # En una aplicación real, se debería manejar mejor el error
-        
-    # 3. Registrar Blueprints (Controladores)
-    # Se usa importación local para evitar problemas de dependencia circular
-    from app.controllers.producto_controller import producto_bp
-    app.register_blueprint(producto_bp)
+    # Ruta raíz
+    @app.route('/')
+    def index():
+        return redirect(url_for('profesor.listar'))
     
     return app

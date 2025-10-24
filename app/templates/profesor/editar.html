@@ -1,0 +1,89 @@
+{% extends "base.html" %}
+
+{% block title %}Editar Profesor{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="card-header">
+        <h4 class="mb-0">
+            <i class="bi bi-pencil-square"></i> Editar Profesor
+        </h4>
+    </div>
+    <div class="card-body">
+        <form method="POST" action="{{ url_for('profesor.editar', id=profesor.profesor_id) }}">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="nombre" class="form-label">Nombre <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="nombre" name="nombre" 
+                           value="{{ profesor.nombre }}" required>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="apellido" class="form-label">Apellido <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="apellido" name="apellido" 
+                           value="{{ profesor.apellido }}" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="dni" class="form-label">DNI <span class="text-danger">*</span></label>
+                    <input type="text" class="form-control" id="dni" name="dni" maxlength="8" 
+                           pattern="[0-9]{8}" placeholder="8 dígitos" 
+                           value="{{ profesor.dni }}" required>
+                    <small class="form-text text-muted">Ingrese 8 dígitos</small>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="email" class="form-label">Email <span class="text-danger">*</span></label>
+                    <input type="email" class="form-control" id="email" name="email" 
+                           value="{{ profesor.email }}" required>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="telefono" class="form-label">Teléfono</label>
+                    <input type="text" class="form-control" id="telefono" name="telefono" 
+                           maxlength="15" value="{{ profesor.telefono or '' }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="fecha_registro" class="form-label">Fecha de Registro</label>
+                    <input type="date" class="form-control" id="fecha_registro" name="fecha_registro" 
+                           value="{{ profesor.fecha_registro or '' }}">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="especialidad" class="form-label">Especialidad</label>
+                    <input type="text" class="form-control" id="especialidad" name="especialidad" 
+                           value="{{ profesor.especialidad or '' }}">
+                </div>
+                <div class="col-md-6 mb-3">
+                    <label for="titulo_academico" class="form-label">Título Académico</label>
+                    <input type="text" class="form-control" id="titulo_academico" name="titulo_academico" 
+                           value="{{ profesor.titulo_academico or '' }}">
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <label for="activo" class="form-label">Estado</label>
+                    <select class="form-select" id="activo" name="activo">
+                        <option value="1" {% if profesor.activo == 1 %}selected{% endif %}>Activo</option>
+                        <option value="0" {% if profesor.activo == 0 %}selected{% endif %}>Inactivo</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="mt-4">
+                <button type="submit" class="btn btn-primary">
+                    <i class="bi bi-save"></i> Actualizar Profesor
+                </button>
+                <a href="{{ url_for('profesor.listar') }}" class="btn btn-secondary">
+                    <i class="bi bi-arrow-left"></i> Cancelar
+                </a>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
