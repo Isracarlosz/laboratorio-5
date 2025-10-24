@@ -65,3 +65,4 @@ El uso de Docker Compose simplifica la ejecución a un solo comando.
 * El contenedor de MongoDB inicializará la base de datos con algunos datos de ejemplo al iniciar."# prueba-flask" 
 "# laboratorio-5" 
 # laboratorio-5
+# laboratorio-5
