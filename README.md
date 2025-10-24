@@ -64,3 +64,4 @@ El uso de Docker Compose simplifica la ejecución a un solo comando.
 * Las variables de entorno de la base de datos están configuradas en `app/config.py` y en `docker-compose.yml`.
 * El contenedor de MongoDB inicializará la base de datos con algunos datos de ejemplo al iniciar."# prueba-flask" 
 "# laboratorio-5" 
+# laboratorio-5
